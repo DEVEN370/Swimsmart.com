@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freestyle | Swim Smart</title>
+  <meta name="description" content="Learn freestyle step by step in simple words: body position, arms, legs, breathing, common mistakes and tips, with an animated swimmer you can slow down and explore.">
+  <meta name="theme-color" content="#0B2545">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Apply a saved dark theme straight away, so the page does not flash white -->
+  <script>try { var t = localStorage.getItem('swimsmart-theme'); if (t) { document.documentElement.setAttribute('data-theme', t); } } catch (e) {}</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header: logo, main menu, progress and theme (the same on every page) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img class="logo-light" src="images/logo-light.png" alt="Swim Smart home page" width="640" height="405"><img class="logo-dark" src="images/logo-dark.png" alt="Swim Smart home page" width="640" height="405"></a>
+      <nav class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="safety.html">Safety &amp; basics</a></li>
+          <li class="has-drop">
+            <button class="nav-link is-current" type="button" aria-expanded="false" aria-controls="menu-strokes" data-drop-toggle>Strokes <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="nav-drop" id="menu-strokes" hidden>
+                <li><a href="freestyle.html" aria-current="page"><img src="images/strokes/freestyle-card.svg" alt="" width="70" height="44"><span><strong>2. Freestyle</strong><span>On your front, arms take turns, turn your head to the side to breathe.</span></span></a></li>
+                <li><a href="backstroke.html"><img src="images/strokes/backstroke-card.svg" alt="" width="70" height="44"><span><strong>3. Backstroke</strong><span>On your back, face out of the water, arms circle like a windmill.</span></span></a></li>
+                <li><a href="breaststroke.html"><img src="images/strokes/breaststroke-card.svg" alt="" width="70" height="44"><span><strong>4. Breaststroke</strong><span>Arms and legs move together: pull, breathe, kick, glide.</span></span></a></li>
+                <li><a href="butterfly.html"><img src="images/strokes/butterfly-card.svg" alt="" width="70" height="44"><span><strong>5. Butterfly</strong><span>Both arms over the water together, with a dolphin kick and a body wave.</span></span></a></li>
+            </ul>
+          </li>
+          <li class="has-drop">
+            <button class="nav-link" type="button" aria-expanded="false" aria-controls="menu-practise" data-drop-toggle>Practise <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="nav-drop" id="menu-practise" hidden>
+                <li><a href="compare.html"><span class="drop-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/><path d="M6.7 9h0M17.2 9h0"/></svg></span><span><strong>6. Compare the strokes</strong><span>All four strokes side by side</span></span></a></li>
+                <li><a href="quiz.html"><span class="drop-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7M12 16.8v.01"/></svg></span><span><strong>7. Final quiz</strong><span>Twelve questions with explanations</span></span></a></li>
+                <li><a href="words.html"><span class="drop-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v13H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H17"/></svg></span><span><strong>Swimming words</strong><span>Every swimming word, in plain English</span></span></a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <a class="progress-pill" href="index.html#journey" data-progress-pill aria-label="Your progress">
+          <svg class="ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle class="ring-track" cx="18" cy="18" r="15"/><circle class="ring-fill" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25" data-ring/></svg>
+          <span class="txt"><span data-progress-count>0</span> of 7 lessons</span>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open the menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu for small screens: the whole journey, numbered -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="container">
+      <ul><li><a href="index.html"><span class="num"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11L12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>Home</a></li></ul>
+      <h2>Your 7 lessons</h2>
+      <ol>
+          <li data-lesson-item="safety"><a href="safety.html"><span class="num">1</span>Safety and water basics<span class="state" data-lesson-state></span></a></li>
+          <li data-lesson-item="freestyle"><a href="freestyle.html" aria-current="page"><span class="num">2</span>Freestyle<span class="state" data-lesson-state></span></a></li>
+          <li data-lesson-item="backstroke"><a href="backstroke.html"><span class="num">3</span>Backstroke<span class="state" data-lesson-state></span></a></li>
+          <li data-lesson-item="breaststroke"><a href="breaststroke.html"><span class="num">4</span>Breaststroke<span class="state" data-lesson-state></span></a></li>
+          <li data-lesson-item="butterfly"><a href="butterfly.html"><span class="num">5</span>Butterfly<span class="state" data-lesson-state></span></a></li>
+          <li data-lesson-item="compare"><a href="compare.html"><span class="num">6</span>Compare the strokes<span class="state" data-lesson-state></span></a></li>
+          <li data-lesson-item="quiz"><a href="quiz.html"><span class="num">7</span>Final quiz<span class="state" data-lesson-state></span></a></li>
+      </ol>
+      <h2>More</h2>
+      <ul>
+        <li><a href="words.html"><span class="num"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v13H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H17"/></svg></span>Swimming words</a></li>
+        <li><a href="about.html"><span class="num"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.01"/></svg></span>About and sources</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <!-- ===== Lesson header ===== -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol><li><a href="index.html">Home</a></li><li><a href="index.html#journey">Lessons</a></li><li aria-current="page">Freestyle</li></ol>
+          </nav>
+          <p class="lesson-label">Lesson 2 of 7 <span class="chip" data-lesson-done hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Completed</span></p>
+          <h1 id="page-title">Freestyle</h1>
+          <p class="lede">You lie on your front, your arms take turns reaching forward, your legs make small kicks and you turn your head to the side to breathe. Also called <strong class="on-dark">front crawl</strong>.</p>
+          <div class="hero-actions"><a class="btn btn-light" href="#overview" data-flow-start>Start the lesson <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-glass" href="#see"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg> Jump to the animation</a></div>
+          <nav class="stroke-switch" aria-label="Switch to another stroke">
+            <span>Strokes:</span>
+            <ul><li><a href="freestyle.html" aria-current="page">Freestyle</a></li><li><a href="backstroke.html">Backstroke</a></li><li><a href="breaststroke.html">Breaststroke</a></li><li><a href="butterfly.html">Butterfly</a></li></ul>
+          </nav>
+          <nav class="journey-bar" aria-label="All lessons">
+            <ol>
+            <li data-lesson-item="safety"><a href="safety.html" aria-label="Lesson 1: Safety and water basics" title="1. Safety and water basics">1</a></li>
+            <li data-lesson-item="freestyle"><a href="freestyle.html" aria-label="Lesson 2: Freestyle" aria-current="page" title="2. Freestyle">2</a></li>
+            <li data-lesson-item="backstroke"><a href="backstroke.html" aria-label="Lesson 3: Backstroke" title="3. Backstroke">3</a></li>
+            <li data-lesson-item="breaststroke"><a href="breaststroke.html" aria-label="Lesson 4: Breaststroke" title="4. Breaststroke">4</a></li>
+            <li data-lesson-item="butterfly"><a href="butterfly.html" aria-label="Lesson 5: Butterfly" title="5. Butterfly">5</a></li>
+            <li data-lesson-item="compare"><a href="compare.html" aria-label="Lesson 6: Compare the strokes" title="6. Compare the strokes">6</a></li>
+            <li data-lesson-item="quiz"><a href="quiz.html" aria-label="Lesson 7: Final quiz" title="7. Final quiz">7</a></li>
+            </ol>
+            <p class="label">Your 7 lessons. Finished lessons turn aqua.</p>
+          </nav>
+        </div>
+        <aside class="glance" aria-labelledby="glance-title">
+          <h2 id="glance-title">Freestyle at a glance <img src="images/strokes/freestyle-card.svg" alt="" width="96" height="60" class="glance-pic"></h2>
+          <dl>
+              <div><dt>Position</dt><dd>On your front, face in the water</dd></div>
+              <div><dt>Arms</dt><dd>Take turns, swing forward over the water</dd></div>
+              <div><dt>Legs</dt><dd>Small, quick kicks, legs taking turns</dd></div>
+              <div><dt>Breathing</dt><dd>Turn your head to the side</dd></div>
+              <div><dt>Difficulty</dt><dd><span class="dots " role="img" aria-label="Difficulty 3 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span> <span class="visually-hidden">3 out of 5.</span> Breathing to the side takes practice.</dd></div>
+          </dl>
+          <p class="cue"><span>Remember the rhythm</span>Reach, pull, push, swing forward</p>
+        </aside>
+      </div>
+      <div class="hero-waves" aria-hidden="true">
+        <svg class="w1" viewBox="0 0 2880 90" preserveAspectRatio="none" focusable="false"><path d="M0 40Q360 10 720 40T1440 40T2160 40T2880 40V90H0Z"/></svg>
+        <svg class="w2" viewBox="0 0 2880 90" preserveAspectRatio="none" focusable="false"><path d="M0 55Q180 75 360 55T720 55T1080 55T1440 55T1800 55T2160 55T2520 55T2880 55V90H0Z"/></svg>
+        <svg class="w3" viewBox="0 0 2880 90" preserveAspectRatio="none" focusable="false"><path d="M0 70Q120 60 240 70T480 70T720 70T960 70T1200 70T1440 70T1680 70T1920 70T2160 70T2400 70T2640 70T2880 70V90H0Z"/></svg>
+      </div>
+    </section>
+    <!-- ===== In this lesson: stays at the top and highlights where you are ===== -->
+    <nav class="lesson-nav" aria-label="In this lesson" data-lesson-nav>
+      <div class="container">
+        <span class="lesson-nav-title">Freestyle</span>
+        <ol>
+          <li><a href="#overview"><span class="n">1</span>What is it?</a></li>
+          <li><a href="#see"><span class="n">2</span>See it move</a></li>
+          <li><a href="#video"><span class="n">3</span>Video</a></li>
+          <li><a href="#steps"><span class="n">4</span>Practise</a></li>
+          <li><a href="#mistakes"><span class="n">5</span>Mistakes</a></li>
+          <li><a href="#tips"><span class="n">6</span>Tips</a></li>
+          <li><a href="#check"><span class="n">7</span>Quick check</a></li>
+        </ol>
+        <div class="lesson-nav-progress" aria-hidden="true"><div class="bar"><span data-section-bar></span></div><span data-section-label>Part 1 of 7</span></div>
+      </div>
+    </nav>
+    <!-- ===== In this lesson (before you press Start) ===== -->
+    <section class="section section--tight lesson-intro" data-flow-intro aria-labelledby="intro-title">
+      <div class="container">
+        <div class="card intro-card">
+          <div>
+            <h2 id="intro-title">In this lesson</h2>
+            <p>The freestyle lesson is split into 7 short parts. You will see one part at a time. Press <strong>Next</strong> at the end of each part to carry on.</p>
+          </div>
+          <ol class="intro-parts">
+            <li><a href="#overview"><span class="n">1</span>What is it?</a></li>
+            <li><a href="#see"><span class="n">2</span>See it move</a></li>
+            <li><a href="#video"><span class="n">3</span>Video</a></li>
+            <li><a href="#steps"><span class="n">4</span>Practise</a></li>
+            <li><a href="#mistakes"><span class="n">5</span>Mistakes</a></li>
+            <li><a href="#tips"><span class="n">6</span>Tips</a></li>
+            <li><a href="#check"><span class="n">7</span>Quick check</a></li>
+          </ol>
+          <a class="btn btn-primary" href="#overview" data-flow-start>Start the lesson <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <!-- ===== Part 1: What is it? ===== -->
+    <section data-lesson-part class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="section-num">1</span> Part 1 of 7 &middot; What is it?</p>
+          <h2 id="overview-title">What is freestyle?</h2>
+          <p>Start here: what the stroke is, and what makes it different from the others.</p>
+        </div>
+        <div class="split split--top">
+          <div class="stack">
+            <div class="card">
+              <h3>The stroke in three sentences</h3>
+              <ul class="points">
+              <li>Freestyle is the stroke most people picture when they think of swimming. It is also called <strong>front crawl</strong>.</li>
+              <li>You lie on your front with your face in the water. Your arms take turns reaching forward, your legs make small kicks, and you turn your head to the side to breathe.</li>
+              <li>It is the <strong>fastest</strong> of the four strokes, and the one most people use for longer swims.</li>
+              </ul>
+            </div>
+            <figure class="figure-card">
+              <img src="images/strokes/freestyle-card.svg" alt="A drawing of a swimmer doing freestyle." width="520" height="330" loading="lazy">
+              <figcaption>A swimmer doing freestyle. In Part 2 you can watch it move.</figcaption>
+            </figure>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <h3>What makes it different?</h3>
+              <ul class="points">
+              <li>Your arms and legs <strong>take turns</strong>: one side, then the other.</li>
+              <li>You breathe by <strong>turning your head to the side</strong>, not by lifting it up.</li>
+              </ul>
+            </div>
+            <div class="info info--technique">
+            <span class="info-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
+            <div><span class="info-label">Swimming tip: you've got this</span><p>Breathing is the hardest part for most beginners. Needing lots of practice is completely normal, so take it one small step at a time.</p></div>
+          </div>
+            <div class="info info--safety">
+            <span class="info-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+            <div><span class="info-label">Safety advice</span><p>Practise freestyle in water where you can stand. If you need air, stop, stand up and breathe.</p></div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <nav class="part-nav" data-part-nav aria-label="Move through the lesson" hidden>
+          <button class="btn btn-quiet" type="button" data-flow-reset><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Lesson start</button>
+          <span class="part-count">Part 1 of 7</span>
+          <button class="btn btn-primary" type="button" data-flow-go="1">Next: See it move <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </nav>
+      </div>
+    </section>
+    <!-- ===== Part 2: See it move - the animated swimmer (drawn by js/swimmer.js) ===== -->
+    <section data-lesson-part class="section section--tint" id="see" aria-labelledby="see-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="section-num">2</span> Part 2 of 7 &middot; See it move</p>
+          <h2 id="see-title">Watch freestyle, stage by stage</h2>
+          <p>Watch the swimmer and read the explanation side by side. Choose a tab, or click on the swimmer, to focus on one part of the body.</p>
+        </div>
+        <div class="player" data-player="freestyle" data-start="0.05" data-autoplay>
+          <div class="player-stage-wrap">
+            <svg class="player-stage" data-stage viewBox="70 0 520 330" role="img" aria-label="Animated drawing of a swimmer doing freestyle. The stage being shown is described under the controls."></svg>
+          </div>
+          <div class="player-visual">
+            <div class="player-controls">
+              <button class="btn btn-primary btn-small" type="button" data-action="play" aria-pressed="false" aria-label="Play the animation"><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg><span data-label>Play</span></button>
+              <button class="icon-btn icon-btn--small" type="button" data-action="prev" aria-label="Go back one stage" title="Back one stage"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+              <button class="icon-btn icon-btn--small" type="button" data-action="next" aria-label="Go forward one stage" title="Forward one stage"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <button class="icon-btn icon-btn--small" type="button" data-action="restart" aria-label="Play again from the start" title="Play again from the start"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></button>
+              <button class="btn btn-quiet btn-small" type="button" data-action="slow" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l-4-4.5"/></svg>Slow motion</button>
+              <span class="spacer"></span>
+              <div class="segmented" role="group" aria-label="Camera view">
+                <button type="button" data-view="side" aria-pressed="true">Side view</button>
+                <button type="button" data-view="top" aria-pressed="false">From above</button>
+              </div>
+            </div>
+            <div class="phase-track" role="group" aria-label="The four stages of the stroke">
+              <button class="phase-btn" type="button" data-phase data-from="0.92" data-to="0.16" data-key="0.05"><span class="n">1</span>Reach</button>
+              <button class="phase-btn" type="button" data-phase data-from="0.16" data-to="0.42" data-key="0.3"><span class="n">2</span>Pull</button>
+              <button class="phase-btn" type="button" data-phase data-from="0.42" data-to="0.6" data-key="0.56"><span class="n">3</span>Push and breathe</button>
+              <button class="phase-btn" type="button" data-phase data-from="0.6" data-to="0.92" data-key="0.74"><span class="n">4</span>Swing forward</button>
+            </div>
+            <input class="scrub" type="range" min="0" max="999" step="1" value="50" data-scrub aria-label="Move through one stroke, bit by bit">
+            <div class="phase-caption">
+              <div data-phase-text><strong>Stage 1: Reach</strong><p>Your hand goes into the water in front of your shoulder, fingertips first, and stretches forward.</p></div>
+              <div data-phase-text hidden><strong>Stage 2: Pull</strong><p>Your elbow bends and your hand pulls the water back under your chest.</p></div>
+              <div data-phase-text hidden><strong>Stage 3: Push and breathe</strong><p>Your hand pushes back until it is next to your leg. You turn your head to the side and breathe in while the other arm reaches forward.</p></div>
+              <div data-phase-text hidden><strong>Stage 4: Swing forward</strong><p>Your elbow comes out first and your relaxed arm swings forward over the water. Your face turns back down and you breathe out.</p></div>
+            </div>
+            <p class="player-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11.5V5a1.5 1.5 0 0 1 3 0v5.5"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.6-2.2L4.5 16a1.5 1.5 0 0 1 2.2-2l2.3 2V11.5"/></svg> Tip: click the swimmer's arms, legs, body or head to learn about that part.</p>
+            <p class="visually-hidden" data-player-status aria-live="polite"></p>
+          </div>
+          <div class="player-info">
+            <div class="tabs" role="tablist" aria-label="Focus on one part of the stroke">
+              <button class="tab" type="button" role="tab" id="freestyle-tab-overview" aria-controls="freestyle-panel-overview" aria-selected="true" data-focus="overview"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>All together</button>
+              <button class="tab" type="button" role="tab" id="freestyle-tab-body" aria-controls="freestyle-panel-body" aria-selected="false" data-focus="body" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18.5" cy="8.5" r="2.3"/><path d="M3.5 11.5h12"/><path d="M2 16c2 0 2-1.3 4-1.3s2 1.3 4 1.3 2-1.3 4-1.3 2 1.3 4 1.3 2-1.3 4-1.3"/></svg>Body</button>
+              <button class="tab" type="button" role="tab" id="freestyle-tab-arms" aria-controls="freestyle-panel-arms" aria-selected="false" data-focus="arms" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-7.5 4.5-12.5 11-12.5"/><path d="M12.5 3l3.8 3.5-3.8 3.5"/></svg>Arms</button>
+              <button class="tab" type="button" role="tab" id="freestyle-tab-legs" aria-controls="freestyle-panel-legs" aria-selected="false" data-focus="legs" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4v16M16 4v16"/><path d="M5 7l3-3 3 3M13 17l3 3 3-3"/></svg>Legs</button>
+              <button class="tab" type="button" role="tab" id="freestyle-tab-breathing" aria-controls="freestyle-panel-breathing" aria-selected="false" data-focus="breathing" tabindex="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15.5" r="4"/><circle cx="16" cy="8" r="2.8"/><circle cx="18" cy="16.5" r="1.7"/></svg>Breathing</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="freestyle-panel-overview" aria-labelledby="freestyle-tab-overview" tabindex="0">
+              <h3>How it all works together</h3>
+              <p class="how-label">How to do it</p>
+              <ul class="points">
+                <li>Your arms take turns: one hand goes into the water as the other finishes next to your leg.</li>
+                <li>Your legs keep kicking the whole time, with several small kicks for every arm movement.</li>
+                <li>Every second arm movement, turn your head to breathe in, then put your face back in the water.</li>
+              </ul>
+              <div class="why-watch">
+                <p><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg> Why it matters:</strong> Keeping everything moving smoothly stops you slowing down between movements.</p>
+                <p><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> Pay attention to:</strong> Say the rhythm in your head as you swim: reach, pull, push, swing forward.</p>
+              </div>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="freestyle-panel-body" aria-labelledby="freestyle-tab-body" tabindex="0" hidden>
+              <h3>Body position</h3>
+              <p class="how-label">How to do it</p>
+              <ul class="points">
+                <li>Lie flat on your front with your face in the water.</li>
+                <li>Stretch your body long and straight, like an arrow. Swimmers call this being <button type="button" class="term" data-term="streamline">streamlined</button>.</li>
+                <li>Look down at the bottom of the pool, so your head stays in line with your back.</li>
+                <li>Let your body tip a little from side to side as your arms move. This is called <button type="button" class="term" data-term="body-roll">body roll</button>.</li>
+              </ul>
+              <div class="why-watch">
+                <p><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg> Why it matters:</strong> A long, flat body slides through the water easily. If your hips and legs sink, it is like pushing a wall of water in front of you.</p>
+                <p><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> Pay attention to:</strong> Keep your head down. When your head lifts up, your legs drop.</p>
+              </div>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="freestyle-panel-arms" aria-labelledby="freestyle-tab-arms" tabindex="0" hidden>
+              <h3>Arm movement</h3>
+              <p class="how-label">How to do it</p>
+              <ol class="stage-list">
+                <li><strong>Reach:</strong> put your hand in front of your shoulder, fingertips first, and stretch forward.</li>
+                <li><strong>Pull:</strong> bend your elbow a little and pull the water back under your body.</li>
+                <li><strong>Push:</strong> keep pushing the water back until your hand is next to your leg.</li>
+                <li><strong>Swing forward:</strong> lift your arm out, elbow first, and swing it forward over the water.</li>
+              </ol>
+              <div class="why-watch">
+                <p><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg> Why it matters:</strong> Your arms do most of the work. Pushing water backwards moves you forwards.</p>
+                <p><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> Pay attention to:</strong> Each hand goes in in line with its own shoulder, not across the middle. Choose &quot;From above&quot; to see this.</p>
+              </div>
+              <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> The dotted line in the picture shows the path your hand follows. Swimmers call the swing-forward part the <button type="button" class="term" data-term="recovery">recovery</button>.</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="freestyle-panel-legs" aria-labelledby="freestyle-tab-legs" tabindex="0" hidden>
+              <h3>Leg movement</h3>
+              <p class="how-label">How to do it</p>
+              <ul class="points">
+                <li>Kick your legs up and down, taking turns. This is called the <button type="button" class="term" data-term="flutter-kick">flutter kick</button>.</li>
+                <li>Kick from the tops of your legs (your hips), not just from your knees.</li>
+                <li>Keep your legs fairly straight, with only a small bend at the knee.</li>
+                <li>Point your toes and keep your ankles floppy, like flippers.</li>
+                <li>Keep the kicks small and quick: your heels only just break the surface.</li>
+              </ul>
+              <div class="why-watch">
+                <p><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg> Why it matters:</strong> The kick keeps your legs up near the surface and helps you balance. Most of your speed comes from your arms.</p>
+                <p><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> Pay attention to:</strong> If you make a big splash but hardly move, your kicks are too big or are coming from your knees.</p>
+              </div>
+              <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> The dotted line shows the path your foot follows.</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="freestyle-panel-breathing" aria-labelledby="freestyle-tab-breathing" tabindex="0" hidden>
+              <h3>Breathing</h3>
+              <p class="how-label">How to do it</p>
+              <ul class="points">
+                <li>While your face is in the water, slowly <button type="button" class="term" data-term="exhale">breathe out</button> through your mouth and nose. You will see bubbles.</li>
+                <li>When one arm is stretched in front and the other is next to your leg, turn your head to the side.</li>
+                <li>Breathe in quickly through your mouth, keeping one goggle in the water.</li>
+                <li>Turn your face back down and start breathing out again.</li>
+              </ul>
+              <div class="why-watch">
+                <p><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg> Why it matters:</strong> If you breathe out under the water, you only need a quick breath in when you turn. This stops you feeling out of breath.</p>
+                <p><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> Pay attention to:</strong> Turn your head, do not lift it. Beginners often breathe every 2 arm movements. Later, you can try every 3 to breathe on both sides (<button type="button" class="term" data-term="bilateral">bilateral breathing</button>).</p>
+              </div>
+              <p class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> In the animation the swimmer breathes towards you, every 2 arm movements.</p>
+            </div>
+          </div>
+        </div>
+        <h3 class="strip-title">The same four stages as still pictures</h3>
+        <p class="strip-sub">Handy for revising or printing. Click a picture to show that stage in the animation.</p>
+        <ol class="strip">
+          <li><button type="button" data-goto-phase="0"><img src="images/strokes/freestyle-1.svg" alt="Freestyle, stage 1: reach. Your hand goes into the water in front of your shoulder, fingertips first, and stretches forward." width="520" height="330" loading="lazy"><span class="cap"><strong>1. Reach</strong>Your hand goes into the water in front of your shoulder, fingertips first, and stretches forward.</span></button></li>
+          <li><button type="button" data-goto-phase="1"><img src="images/strokes/freestyle-2.svg" alt="Freestyle, stage 2: pull. Your elbow bends and your hand pulls the water back under your chest." width="520" height="330" loading="lazy"><span class="cap"><strong>2. Pull</strong>Your elbow bends and your hand pulls the water back under your chest.</span></button></li>
+          <li><button type="button" data-goto-phase="2"><img src="images/strokes/freestyle-3.svg" alt="Freestyle, stage 3: push and breathe. Your hand pushes back until it is next to your leg. You turn your head to the side and breathe in while the other arm reaches forward." width="520" height="330" loading="lazy"><span class="cap"><strong>3. Push and breathe</strong>Your hand pushes back until it is next to your leg.</span></button></li>
+          <li><button type="button" data-goto-phase="3"><img src="images/strokes/freestyle-4.svg" alt="Freestyle, stage 4: swing forward. Your elbow comes out first and your relaxed arm swings forward over the water. Your face turns back down and you breathe out." width="520" height="330" loading="lazy"><span class="cap"><strong>4. Swing forward</strong>Your elbow comes out first and your relaxed arm swings forward over the water.</span></button></li>
+        </ol>
+      </div>
+      <div class="container">
+        <nav class="part-nav" data-part-nav aria-label="Move through the lesson" hidden>
+          <button class="btn btn-quiet" type="button" data-flow-go="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back<span class="hide-sm">: What is it?</span></button>
+          <span class="part-count">Part 2 of 7</span>
+          <button class="btn btn-primary" type="button" data-flow-go="2">Next: Video <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </nav>
+      </div>
+    </section>
+    <!-- ===== Part 3: Watch a real swimmer ===== -->
+    <section data-lesson-part class="section" id="video" aria-labelledby="video-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="section-num">3</span> Part 3 of 7 &middot; Video</p>
+          <h2 id="video-title">Watch a real swimmer</h2>
+          <p>Now see the stroke in real life. Tick each thing off when you spot it in the video.</p>
+        </div>
+        <div class="video-layout">
+          <div>
+            <div class="video-frame" data-video="6_vXycbD2TM" data-video-title="Freestyle video: Learn To Swim Freestyle | A Simple Step-By-Step Guide">
+              <button class="video-start" type="button" data-video-start aria-label="Play the freestyle video">
+                <img src="images/strokes/freestyle-card.svg" alt="" width="520" height="330">
+                <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                <span class="meta"><strong>Learn To Swim Freestyle | A Simple Step-By-Step Guide</strong><span>Global Triathlon Network (GTN) &middot; YouTube</span></span>
+              </button>
+            </div>
+            <p class="video-note">The video loads from YouTube only when you press play. <a href="https://www.youtube.com/watch?v=6_vXycbD2TM" target="_blank" rel="noopener">Watch on YouTube<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+          <div>
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> Look out for</h3>
+            <ul class="look-for">
+              <li><label><input type="checkbox"><span>Hands going in, in front of the shoulders</span></label></li>
+              <li><label><input type="checkbox"><span>The head turning to breathe, not lifting</span></label></li>
+              <li><label><input type="checkbox"><span>Small, steady kicks from the hips</span></label></li>
+              <li><label><input type="checkbox"><span>The body tipping a little with each arm movement</span></label></li>
+            </ul>
+            <div class="info info--technique">
+            <span class="info-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span>
+            <div><span class="info-label">Swimming tip</span><p>Watch it once all the way through. Then watch again, looking only at the legs.</p></div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <nav class="part-nav" data-part-nav aria-label="Move through the lesson" hidden>
+          <button class="btn btn-quiet" type="button" data-flow-go="1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back<span class="hide-sm">: See it move</span></button>
+          <span class="part-count">Part 3 of 7</span>
+          <button class="btn btn-primary" type="button" data-flow-go="3">Next: Practise <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </nav>
+      </div>
+    </section>
+    <!-- ===== Part 4: Practise and improve, one small step at a time ===== -->
+    <section data-lesson-part class="section section--tint" id="steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="section-num">4</span> Part 4 of 7 &middot; Practise</p>
+          <h2 id="steps-title">Practise and improve, step by step</h2>
+          <p>Simple things to try in your lessons, from easiest to hardest. Only move on when a step feels comfortable.</p>
+        </div>
+        <div class="guide" data-guide>
+          <ol class="guide-rail" data-guide-rail hidden>
+            <li><button type="button" data-guide-go="0"><span class="n">1</span><span class="t">Blow bubbles</span></button></li>
+            <li><button type="button" data-guide-go="1"><span class="n">2</span><span class="t">Push and glide</span></button></li>
+            <li><button type="button" data-guide-go="2"><span class="n">3</span><span class="t">Kick with a float</span></button></li>
+            <li><button type="button" data-guide-go="3"><span class="n">4</span><span class="t">Add the arms</span></button></li>
+            <li><button type="button" data-guide-go="4"><span class="n">5</span><span class="t">Add breathing to the side</span></button></li>
+            <li><button type="button" data-guide-go="5"><span class="n">6</span><span class="t">Put it all together</span></button></li>
+          </ol>
+          <ol class="guide-steps">
+            <li class="guide-step" id="freestyle-step-1" data-guide-step>
+              <div class="card">
+                <div class="step-top"><span class="step-count">Step 1 of 6</span></div>
+                <h3>Blow bubbles</h3>
+                <ul class="points">
+                    <li>Stand in shallow water, put your face in and breathe out slowly through your mouth and nose.</li>
+                    <li>Lift or turn your head to breathe in, then do it again.</li>
+                </ul>
+                <p class="ready"><strong>You are ready for the next step when:</strong> You can do 10 calm breaths in a row without rushing.</p>
+                <div class="step-actions" data-guide-actions hidden><span></span><button class="btn btn-primary btn-small" type="button" data-guide-go="1">Next step <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              </div>
+            </li>
+            <li class="guide-step" id="freestyle-step-2" data-guide-step>
+              <div class="card">
+                <div class="step-top"><span class="step-count">Step 2 of 6</span></div>
+                <h3>Push and glide</h3>
+                <ul class="points">
+                    <li>Hold the wall, put your face in and push off with both feet.</li>
+                    <li>Stretch out long and straight, like an arrow, and slide along until you slow down. Then stand up.</li>
+                </ul>
+                <p class="ready"><strong>You are ready for the next step when:</strong> You can slide along in a straight line, face down, for a few seconds.</p>
+                <div class="step-actions" data-guide-actions hidden><button class="btn btn-quiet btn-small" type="button" data-guide-go="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous step</button><button class="btn btn-primary btn-small" type="button" data-guide-go="2">Next step <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              </div>
+            </li>
+            <li class="guide-step" id="freestyle-step-3" data-guide-step>
+              <div class="card">
+                <div class="step-top"><span class="step-count">Step 3 of 6</span></div>
+                <h3>Kick with a float</h3>
+                <ul class="points">
+                    <li>Hold a <button type="button" class="term" data-term="kickboard">float</button> out in front with straight arms, face in the water.</li>
+                    <li>Make small kicks from your hips. Lift your face to breathe whenever you need to.</li>
+                </ul>
+                <p class="ready"><strong>You are ready for the next step when:</strong> You move forward smoothly with only a small splash.</p>
+                <div class="step-actions" data-guide-actions hidden><button class="btn btn-quiet btn-small" type="button" data-guide-go="1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous step</button><button class="btn btn-primary btn-small" type="button" data-guide-go="3">Next step <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              </div>
+            </li>
+            <li class="guide-step" id="freestyle-step-4" data-guide-step>
+              <div class="card">
+                <div class="step-top"><span class="step-count">Step 4 of 6</span></div>
+                <h3>Add the arms</h3>
+                <ul class="points">
+                    <li>Push off, then do slow arm movements while you kick.</li>
+                    <li>Try &quot;catch-up&quot;: one hand waits in front until the other hand arrives, then it is that arm&#x27;s turn.</li>
+                </ul>
+                <p class="ready"><strong>You are ready for the next step when:</strong> Your hands go in in front of your shoulders and push back to your legs.</p>
+                <div class="step-actions" data-guide-actions hidden><button class="btn btn-quiet btn-small" type="button" data-guide-go="2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous step</button><button class="btn btn-primary btn-small" type="button" data-guide-go="4">Next step <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              </div>
+            </li>
+            <li class="guide-step" id="freestyle-step-5" data-guide-step>
+              <div class="card">
+                <div class="step-top"><span class="step-count">Step 5 of 6</span></div>
+                <h3>Add breathing to the side</h3>
+                <ul class="points">
+                    <li>Hold the wall or a float and practise turning your head to the side to breathe.</li>
+                    <li>Then, as you swim, breathe every 2 arm movements: turn as one hand finishes next to your leg.</li>
+                </ul>
+                <p class="ready"><strong>You are ready for the next step when:</strong> You can breathe without stopping or lifting your head forward.</p>
+                <div class="step-actions" data-guide-actions hidden><button class="btn btn-quiet btn-small" type="button" data-guide-go="3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous step</button><button class="btn btn-primary btn-small" type="button" data-guide-go="5">Next step <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+              </div>
+            </li>
+            <li class="guide-step" id="freestyle-step-6" data-guide-step>
+              <div class="card">
+                <div class="step-top"><span class="step-count">Step 6 of 6</span></div>
+                <h3>Put it all together</h3>
+                <ul class="points">
+                    <li>Swim short distances, like one width of the pool, slowly and calmly.</li>
+                    <li>Stop, stand up and rest whenever you need to.</li>
+                </ul>
+                <p class="ready"><strong>You are ready for the next step when:</strong> You can swim a width of freestyle with relaxed breathing.</p>
+                <div class="step-actions" data-guide-actions hidden><button class="btn btn-quiet btn-small" type="button" data-guide-go="4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Previous step</button><a class="btn btn-primary btn-small" href="#mistakes">Next: common mistakes <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <p class="guide-all"><button class="btn btn-quiet btn-small" type="button" data-guide-all hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg> <span>Show all steps at once</span></button></p>
+        <div class="info info--safety">
+            <span class="info-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+            <div><span class="info-label">Safety advice</span><p>Practise these steps in a supervised pool, in water where you can stand, ideally with a qualified swimming teacher.</p></div>
+          </div>
+      </div>
+      <div class="container">
+        <nav class="part-nav" data-part-nav aria-label="Move through the lesson" hidden>
+          <button class="btn btn-quiet" type="button" data-flow-go="2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back<span class="hide-sm">: Video</span></button>
+          <span class="part-count">Part 4 of 7</span>
+          <button class="btn btn-primary" type="button" data-flow-go="4">Next: Mistakes <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </nav>
+      </div>
+    </section>
+    <!-- ===== Part 5: Common mistakes and how to fix them ===== -->
+    <section data-lesson-part class="section" id="mistakes" aria-labelledby="mistakes-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="section-num">5</span> Part 5 of 7 &middot; Mistakes</p>
+          <h2 id="mistakes-title">Common mistakes, and how to fix them</h2>
+          <p>Everyone makes these at first, so do not worry. Read the mistake, guess the fix, then open the card to check.</p>
+        </div>
+        <ul class="mistakes">
+          <li>
+            <article class="card mistake">
+              <div class="mistake-front">
+                <p class="mistake-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg> Common mistake</p>
+                <h3>Lifting your head forward to breathe</h3>
+                <p><strong>What happens:</strong> Your hips and legs sink, so every stroke feels heavier.</p>
+              </div>
+              <button class="mistake-toggle" type="button" aria-expanded="false" aria-controls="freestyle-fix-1"><span>Show the fix</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="mistake-fix" id="freestyle-fix-1" hidden>
+                <p class="mistake-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> How to fix it</p>
+                <p>Turn your head to the side as your body tips, keeping one goggle in the water.</p>
+                <button class="btn btn-outline btn-small" type="button" data-show-focus="breathing" data-show-phase="2" data-show-view="side"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg> See it in the animation</button>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card mistake">
+              <div class="mistake-front">
+                <p class="mistake-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg> Common mistake</p>
+                <h3>Holding your breath</h3>
+                <p><strong>What happens:</strong> Air builds up, you quickly feel out of breath, and it is easy to panic.</p>
+              </div>
+              <button class="mistake-toggle" type="button" aria-expanded="false" aria-controls="freestyle-fix-2"><span>Show the fix</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="mistake-fix" id="freestyle-fix-2" hidden>
+                <p class="mistake-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> How to fix it</p>
+                <p>Breathe out slowly into the water whenever your face is in, so you only need to breathe in when you turn.</p>
+                <button class="btn btn-outline btn-small" type="button" data-show-focus="breathing" data-show-phase="0" data-show-view="side"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg> See it in the animation</button>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card mistake">
+              <div class="mistake-front">
+                <p class="mistake-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg> Common mistake</p>
+                <h3>Kicking from your knees</h3>
+                <p><strong>What happens:</strong> Big knee bends, like pedalling a bike, make lots of splash but little forward movement.</p>
+              </div>
+              <button class="mistake-toggle" type="button" aria-expanded="false" aria-controls="freestyle-fix-3"><span>Show the fix</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="mistake-fix" id="freestyle-fix-3" hidden>
+                <p class="mistake-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> How to fix it</p>
+                <p>Kick from your hips with long legs, pointed toes and floppy ankles.</p>
+                <button class="btn btn-outline btn-small" type="button" data-show-focus="legs" data-show-phase="" data-show-view="side"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg> See it in the animation</button>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card mistake">
+              <div class="mistake-front">
+                <p class="mistake-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg> Common mistake</p>
+                <h3>Hands crossing the middle</h3>
+                <p><strong>What happens:</strong> If your hands go in across your head, your body wiggles from side to side.</p>
+              </div>
+              <button class="mistake-toggle" type="button" aria-expanded="false" aria-controls="freestyle-fix-4"><span>Show the fix</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="mistake-fix" id="freestyle-fix-4" hidden>
+                <p class="mistake-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> How to fix it</p>
+                <p>Put each hand in, in front of its own shoulder.</p>
+                <button class="btn btn-outline btn-small" type="button" data-show-focus="arms" data-show-phase="0" data-show-view="top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg> See it in the animation</button>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="card mistake">
+              <div class="mistake-front">
+                <p class="mistake-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg> Common mistake</p>
+                <h3>Stopping the pull at your chest</h3>
+                <p><strong>What happens:</strong> A short pull gives you much less push.</p>
+              </div>
+              <button class="mistake-toggle" type="button" aria-expanded="false" aria-controls="freestyle-fix-5"><span>Show the fix</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+              <div class="mistake-fix" id="freestyle-fix-5" hidden>
+                <p class="mistake-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> How to fix it</p>
+                <p>Keep pushing the water back until your hand brushes your leg.</p>
+                <button class="btn btn-outline btn-small" type="button" data-show-focus="arms" data-show-phase="2" data-show-view="side"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg> See it in the animation</button>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+      <div class="container">
+        <nav class="part-nav" data-part-nav aria-label="Move through the lesson" hidden>
+          <button class="btn btn-quiet" type="button" data-flow-go="3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back<span class="hide-sm">: Practise</span></button>
+          <span class="part-count">Part 5 of 7</span>
+          <button class="btn btn-primary" type="button" data-flow-go="5">Next: Tips <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </nav>
+      </div>
+    </section>
+    <!-- ===== Part 6: Beginner tips ===== -->
+    <section data-lesson-part class="section section--tint" id="tips" aria-labelledby="tips-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="section-num">6</span> Part 6 of 7 &middot; Tips</p>
+          <h2 id="tips-title">Beginner tips for your next lesson</h2>
+          <p>Small ideas that make a big difference. The orange card is safety advice.</p>
+        </div>
+        <ul class="tips">
+          <li><div class="card tip"><span class="tip-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h18M6.5 8.5L3 12l3.5 3.5M17.5 8.5L21 12l-3.5 3.5"/></svg></span><h3>Think &quot;long body&quot;</h3><p>Stretch from your fingertips to your toes.</p></div></li>
+          <li><div class="card tip"><span class="tip-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l-4-4.5"/></svg></span><h3>Slow down</h3><p>Smooth and relaxed is better than fast and splashy.</p></div></li>
+          <li><div class="card tip"><span class="tip-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><h3>One thing at a time</h3><p>Practise the kick, then the arms, then the breathing.</p></div></li>
+          <li><div class="card tip tip--safety"><span class="tip-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span class="badge badge--safety"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg> Safety</span><h3>Stand up to rest</h3><p>Learn in water where you can stand. If you need air, stop and stand up.</p></div></li>
+        </ul>
+      </div>
+      <div class="container">
+        <nav class="part-nav" data-part-nav aria-label="Move through the lesson" hidden>
+          <button class="btn btn-quiet" type="button" data-flow-go="4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back<span class="hide-sm">: Mistakes</span></button>
+          <span class="part-count">Part 6 of 7</span>
+          <button class="btn btn-primary" type="button" data-flow-go="6">Next: Quick check <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </nav>
+      </div>
+    </section>
+    <!-- ===== Part 7: Quick check, then on to the next lesson ===== -->
+    <section data-lesson-part class="section" id="check" aria-labelledby="check-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow"><span class="section-num">7</span> Part 7 of 7 &middot; Quick check</p>
+          <h2 id="check-title">Check your understanding</h2>
+          <p>Three quick questions. Each answer comes with a short explanation.</p>
+        </div>
+        <div class="check" data-check="freestyle">
+          <div class="card">
+            <fieldset class="q" data-q data-answer="1" data-explain="Turning to the side keeps your body flat. Lifting your head forward makes your legs sink.">
+              <legend><span class="n">1.</span>How should you breathe in freestyle?</legend>
+              <ul class="options">
+                <li><button type="button" class="option" data-opt="0"><span class="key">A</span><span>Lift your head forward out of the water</span></button></li>
+                <li><button type="button" class="option" data-opt="1"><span class="key">B</span><span>Turn your head to the side, with one goggle still in the water</span></button></li>
+                <li><button type="button" class="option" data-opt="2"><span class="key">C</span><span>Roll onto your back</span></button></li>
+              </ul>
+              <div class="feedback" data-feedback role="status" aria-live="polite" hidden></div>
+            </fieldset>
+            <fieldset class="q" data-q data-answer="1" data-explain="Each hand goes in in line with its own shoulder, which helps you swim straight.">
+              <legend><span class="n">2.</span>Where should your hand go into the water?</legend>
+              <ul class="options">
+                <li><button type="button" class="option" data-opt="0"><span class="key">A</span><span>Across the middle, in front of your nose</span></button></li>
+                <li><button type="button" class="option" data-opt="1"><span class="key">B</span><span>In front of your shoulder</span></button></li>
+                <li><button type="button" class="option" data-opt="2"><span class="key">C</span><span>Out wide, far from your body</span></button></li>
+              </ul>
+              <div class="feedback" data-feedback role="status" aria-live="polite" hidden></div>
+            </fieldset>
+            <fieldset class="q" data-q data-answer="0" data-explain="Kick from your hips with long legs. Bending your knees a lot makes splash, not speed.">
+              <legend><span class="n">3.</span>Where should your kick come from?</legend>
+              <ul class="options">
+                <li><button type="button" class="option" data-opt="0"><span class="key">A</span><span>Your hips (the tops of your legs)</span></button></li>
+                <li><button type="button" class="option" data-opt="1"><span class="key">B</span><span>Your knees</span></button></li>
+                <li><button type="button" class="option" data-opt="2"><span class="key">C</span><span>Only your ankles</span></button></li>
+              </ul>
+              <div class="feedback" data-feedback role="status" aria-live="polite" hidden></div>
+            </fieldset>
+          </div>
+          <aside class="card check-side complete-box" aria-label="Your result">
+            <div class="score-ring">
+              <svg class="ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle class="ring-track" cx="18" cy="18" r="15"/><circle class="ring-fill" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="94.25" data-check-ring/></svg>
+              <span class="num"><span data-check-score>0</span>/3</span>
+            </div>
+            <p data-check-message>Answer the questions, then mark this lesson complete to tick it off your journey.</p>
+            <button class="btn btn-primary" type="button" data-complete="freestyle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> <span data-complete-label>Mark this lesson complete</span></button>
+            <p class="complete-state" data-complete-state hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Lesson complete</p>
+            <button class="btn btn-quiet btn-small" type="button" data-check-reset hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg> Try the questions again</button>
+          </aside>
+        </div>
+      </div>
+      <div class="container">
+        <nav class="part-nav" data-part-nav aria-label="Move through the lesson" hidden>
+          <button class="btn btn-quiet" type="button" data-flow-go="5"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back<span class="hide-sm">: Tips</span></button>
+          <span class="part-count">Part 7 of 7</span>
+          <span></span>
+        </nav>
+      </div>
+    </section>
+    <section class="section section--tight section--tint" aria-label="Next lesson and related lessons" data-part-end>
+      <div class="container">
+        <nav class="pager" aria-label="Lessons">
+          <a class="prev" href="safety.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous lesson</small><strong>1. Safety and water basics</strong></span></a>
+          <a class="next" href="backstroke.html"><span><small>Next lesson</small><strong>3. Backstroke</strong></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <h2 class="related-title">Keep exploring</h2>
+        <ul class="related">
+          <li><a class="card card--lift related-card" href="compare.html?a=0&amp;b=1#spot"><span class="tip-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/><path d="M6.7 9h0M17.2 9h0"/></svg></span><span><strong>Compare freestyle with backstroke</strong><span>See exactly what is the same and what is different</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a class="card card--lift related-card" href="quiz.html"><span class="tip-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7M12 16.8v.01"/></svg></span><span><strong>Test yourself</strong><span>The final quiz covers all four strokes</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a class="card card--lift related-card" href="words.html"><span class="tip-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v13H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H17"/></svg></span><span><strong>Look up a swimming word</strong><span>Every word explained in plain English</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (the same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="images/logo-dark.png" alt="Swim Smart home page" width="640" height="405" loading="lazy"></a>
+          <p>Learn to swim, one stroke at a time. A guided course for complete beginners.</p>
+          <p class="footer-safety"><strong>Safety first.</strong> Swim Smart helps you understand swimming. It does not replace a qualified swimming teacher or a lifeguard.</p>
+        </div>
+        <div>
+          <h2>Start here</h2>
+          <ol><li><a href="index.html">Home</a></li><li><a href="safety.html">1. Safety and water basics</a></li></ol>
+        </div>
+        <div>
+          <h2>The four strokes</h2>
+          <ol><li><a href="freestyle.html">2. Freestyle</a></li><li><a href="backstroke.html">3. Backstroke</a></li><li><a href="breaststroke.html">4. Breaststroke</a></li><li><a href="butterfly.html">5. Butterfly</a></li></ol>
+        </div>
+        <div>
+          <h2>Practise and more</h2>
+          <ul>
+            <li><a href="compare.html">6. Compare the strokes</a></li>
+            <li><a href="quiz.html">7. Final quiz</a></li>
+            <li><a href="words.html">Swimming words</a></li>
+            <li><a href="about.html">About and sources</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Swim Smart &middot; IB MYP 5 Personal Project &middot; Made with HTML, CSS and JavaScript</span>
+        <button type="button" data-progress-reset>Reset my progress</button>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="Back to the top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="js/glossary.js"></script>
+  <script src="js/swimmer.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
